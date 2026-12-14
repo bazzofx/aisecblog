@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "how-deploy-ai-at-work.md",
+                "file": "protecting-your-app-against-rea.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "how-deploy-ai-at-work"
+              "title": "protecting-your-app-against-rea"
             }
           }
         ]
@@ -190,8 +190,14 @@
   },
   "active": "5bd90a5e90e1916f",
   "lastOpenFiles": [
+    "Assets/Attachments/bla-vs-rea-showcase.svg",
     "ai-assisted-code-review-workflow.md",
+    "protecting-your-app-against-rea.md",
     "how-deploy-ai-at-work.md",
+    "why-add-proxy-to-ai.md",
+    "Assets/POSTS IDEAS.md",
+    "Claude Certified Developer - Foundations Prep Course.md",
+    "Assets/Attachments/Pasted image 20261121103012.png",
     "prompt-engineering-for-security-engineers - Copy.md",
     "Assets/Attachments",
     "Assets",
