@@ -12,11 +12,12 @@ There has been a lot of information and talks about using REA Git Group reverse 
 
 There has not been, however, informations we talked about how to protect our applications against this type of attack. After all, we do not want anybody to be poking around our app and identifying how to recreate the apps themselves, so let's dive into it.
 
-The github we will be looking into this article is called [bla - Blind LLM Agents](https://github.com/qybaihe/bla)
+The github we will be looking into this article is called [BLA - Blind LLM Agents](https://github.com/qybaihe/bla)
 I have done some tests myself on an application I own and I have then run the Blah so you do not have to and then compare the results and put them into a graph which will be looking down below for better analysis of what application does.
 
 ## What is BLA? 
 ![[bla-vs-rea-showcase.svg]]
+
 Bla is the defense mechanism that is created when you bundle your app to help obfuscate the application and make it much harder and much more expensive for an attacker to reverse engineer your app.
 
 ## What BLA its not
@@ -36,7 +37,7 @@ The honest ones: download weight, static-only, some flags no-op on browser bundl
 We can see from the numbers below that in bankrupt mode, token usage and cost will have increased by 30 times, making it much more expensive and much longer to reverse engineer our application.
 For a full report on the use check the link below [Full Bla Report Review Comparison](/appendix/bla-rea)
 
-![[Pasted image 20261214225523.png]]
+![[rea-graph1.png]]
 
 ## How to use BLA
 build the application→ lint → harden to a mirror → smoke-test → promote, with the balanced/maximum intensity choice.
@@ -146,4 +147,4 @@ Heaviest decoy/tarpit volume. Reserve for small, high-value artifacts — on a b
 ## Appendix
 
 - **Full Bla Report Review Comparison** — For a full report on the use check the link below: [Full Bla Report Review Comparison](/appendix)
-- **Bla Hardener Skill** — There is a skill I have made available, which we will be able to run the command using a default Balance mode as well as with a maximum security block. Simply style and ask your agent to make your application hard for you. [Bla Hardener Skill Download](/download/skills)
+- **Bla Hardener Skill** — There is a skill I have made available, which we will be able to run the command using a default Balance mode as well as with a maximum security block. Simply style and ask your agent to make your application hard for you. [Bla Hardener Skill Download](/skills.zip)
