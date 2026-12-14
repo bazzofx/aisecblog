@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appendix - AI Cyber Samurai</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .appendix-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    .appendix-container h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .appendix-container p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .appendix-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    .appendix-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: var(--bg-card);
+    }
+    .appendix-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .appendix-card p {
+      margin-bottom: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="navbar-brand" href="/">AI Cyber Samurai</a>
+      <nav class="navbar-nav">
+        <a href="/">Home</a>
+        <a href="/archive">Archive</a>
+        <a href="/tags">Tags</a>
+        <a href="/appendix">Appendix</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="appendix-container">
+        <h1>Appendix</h1>
+        <p>Supplementary materials and resources for the blog posts.</p>
+
+        <div class="appendix-grid">
+          <div class="appendix-card">
+            <h2>BLA Hardening Guide</h2>
+            <p>Detailed reference for the BLA hardening commands and flag reference used in the Protecting Your App Against REA post.</p>
+            <a class="btn btn-ghost" href="/p/protecting-your-app-against-rea">Read the post →</a>
+          </div>
+
+          <div class="appendix-card">
+            <h2>Claude Agent Skills</h2>
+            <p>Download the skills package used for the Claude agent. This ZIP file contains the prompt templates and configurations.</p>
+            <a class="btn btn-primary" href="/download/skills">Download Skills ZIP →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Practical insights at the intersection of AI and security.</p>
+    </div>
+  </footer>
+</body>
+</html>

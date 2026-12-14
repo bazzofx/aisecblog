@@ -15,7 +15,7 @@
               "state": {
                 "file": "protecting-your-app-against-rea.md",
                 "mode": "source",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
               "title": "protecting-your-app-against-rea"
@@ -190,20 +190,32 @@
   },
   "active": "5bd90a5e90e1916f",
   "lastOpenFiles": [
+    "download/skills.md",
+    "protecting-your-app-against-rea.md",
+    "download",
+    "appedix/protecting-your-app-against-rea/skills.zip",
+    "appedix/protecting-your-app-against-rea/skills.zip.tmp",
+    "appedix/protecting-your-app-against-rea/bla-hardening-benchmark_skill.html",
+    "appedix/protecting-your-app-against-rea/skills/bla-hardner/scripts/harden_bench.mjs",
+    "appedix/protecting-your-app-against-rea/skills/bla-hardner/SKILL.md",
+    "appedix/protecting-your-app-against-rea/skills/bla-hardner/scripts",
+    "appedix/protecting-your-app-against-rea/skills/bla-hardner",
+    "appedix/protecting-your-app-against-rea/skills",
+    "appedix/protecting-your-app-against-rea",
+    "appedix/New folder",
+    "appedix/skills/bla-hardner/SKILL.md",
+    "links/skills/bla-hardner/SKILL.md",
+    "links/bla-hardner/SKILL.md",
+    "Assets/Attachments/Pasted image 20261214225523.png",
+    "Assets/Attachments/bla-vs-rea-showcase.svg",
+    "Assets/Attachments/Pasted image 20261121103012.png",
     "why-add-proxy-to-ai.md",
     "drafts/why-add-proxy-to-ai.md",
-    "drafts",
-    "New folder",
-    "protecting-your-app-against-rea.md",
-    "Assets/Attachments/bla-vs-rea-showcase.svg",
     "ai-assisted-code-review-workflow.md",
     "how-deploy-ai-at-work.md",
     "Assets/POSTS IDEAS.md",
     "Claude Certified Developer - Foundations Prep Course.md",
-    "Assets/Attachments/Pasted image 20261121103012.png",
     "prompt-engineering-for-security-engineers - Copy.md",
-    "Assets/Attachments",
-    "Assets",
     "Pasted image 20261115213226.png",
     "reusable-security-prompts.md",
     "from-alerts-to-triage-automating-the-soc.md",
@@ -217,10 +229,6 @@
     "prompt-injection-vs-jailbreak.md",
     "threat-modeling-with-llms.md",
     "automating-sbom-generation.md",
-    "security-engineers-guide-to-rag.md",
-    "hardening-mcp-server-deployments.md",
-    "llm-hallucinations-in-security-tooling.md",
-    "detecting-prompt-injection-in-production-llm-apps.md",
-    "automating-threat-hunting-notes-with-llms.md"
+    "security-engineers-guide-to-rag.md"
   ]
 }

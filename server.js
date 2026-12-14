@@ -12,6 +12,19 @@ app.set("views", path.join(__dirname, "views"));
 
 app.use(express.static(path.join(__dirname, "public")));
 
+// Download route for the skills ZIP file.
+app.get("/download/skills", (req, res) => {
+  const skillsPath = path.join(
+    __dirname,
+    "content",
+    "posts",
+    "appedix",
+    "protecting-your-app-against-rea",
+    "skills.zip"
+  );
+  res.download(skillsPath, "claude-skills.zip");
+});
+
 // Shared data + helpers available to every template.
 app.use((req, res, next) => {
   const base = config.basePath || "";
