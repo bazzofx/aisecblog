@@ -6,7 +6,7 @@ tags:
   - AI
   - Tooling
   - Secure-App
-image: /images/cover2.png
+image: /images/cover3.png
 ---
 There has been a lot of information and talks about using REA Git Group reverse engineering everything to be able to correct an application, read its binaries, and then be able to recreate it however we want.
 
