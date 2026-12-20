@@ -27,7 +27,7 @@ function makeLocals(extra = {}) {
       const full = base + p;
       return full.endsWith("/") ? full : full + "/";
     },
-    asset: (p) => (/^https?:\/\//i.test(p || "") ? p : base + (p || "")),
+    asset: (p) => (/^https?:\/\//i.test(p || "") || p.startsWith("/") ? p : base + (p || "")),
     formatDate: posts.formatDate,
     path: "",
     ...extra,
