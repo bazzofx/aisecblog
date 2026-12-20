@@ -18,7 +18,7 @@ I have done some tests myself on an application I own and I have then run the Bl
 ## What is BLA? 
 ![[bla-vs-rea-showcase.svg]]
 
-Bla is the defense mechanism that is created when you bundle your app to help obfuscate the application and make it much harder and much more expensive for an attacker to reverse engineer your app.
+Bla is the defense mechanism that is created when you bundle your app to help obfuscate the application and make it much harder and much more expensive for an attacker to reverse engineer your app!
 
 ## What BLA its not
 Bla itself does not provide a mechanism to protect the server. It only obfuscates the app for the sole purpose of preventing reverse engineering and making it harder for attackers to reverse engineer the app.
