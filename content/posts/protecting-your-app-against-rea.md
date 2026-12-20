@@ -35,7 +35,7 @@ The honest ones: download weight, static-only, some flags no-op on browser bundl
 
 ## The Numbers Don't Lie
 We can see from the numbers below that in bankrupt mode, token usage and cost will have increased by 30 times, making it much more expensive and much longer to reverse engineer our application.
-For a full report on the use check the link below [Full Bla Report Review Comparison](/appendix/bla-rea)
+For a full report on the use check the link below [Full Bla Report Review Comparison](/appendix/bla-rea/index.html)
 
 ![[rea-graph1.png]]
 
@@ -45,7 +45,7 @@ build the applicationâ†’ lint â†’ harden to a mirror â†’ smoke-te
 ### Using BLA as a Skill
 There is a skill I have made available, which we will be able to run the command using a default Balance mode as well as with a maximum security block Simply style and ask your agent to make your application hard for you. 
 Follow the link to download the skill [Bla Hardener Skill Download](/skills.zip)
-# Running BLA â€” Command Reference
+# Running BLA - Command Reference
 
 > **Heads-up on versions.** BLA moves fast and a few flags have drifted between releases. Pin a version so your results are reproducible, and confirm the flags for _your_ version with:
 > 
