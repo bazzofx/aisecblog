@@ -1,100 +1,383 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Appendix - Protecting Your App Against REA | AI Cyber Samurai</title>
-  <link rel="stylesheet" href="/css/styles.css" />
-  <style>
-    .appendix-container {
-      max-width: 800px;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
-    }
-    .appendix-container h1 {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-    .appendix-container p {
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-    }
-    .appendix-grid {
-      display: grid;
-      gap: 1.5rem;
-    }
-    .appendix-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      background: var(--bg-card);
-    }
-    .appendix-card h2 {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-    .appendix-card p {
-      margin-bottom: 1rem;
-    }
-    .btn {
-      display: inline-block;
-      padding: 0.5rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-    .btn:hover { opacity: 0.85; }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-ghost {
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BLA Max Hardening Benchmark v2 — CMDB</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0e1620; --ink:#e6edf3; --muted:#8aa0b4;
+    --line:#1e2a38; --accent:#22d3ee; --accent2:#38bdf8; --good:#34d399; --warn:#fbbf24; --bad:#f87171;
+    --plain:#64748b; --bal:#0891b2; --hard:#22d3ee; --mag:#c084fc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,Segoe UI,Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 72px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .pill{display:inline-block;background:rgba(192,132,252,.14);color:var(--mag);border:1px solid rgba(192,132,252,.35);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;margin-left:8px;vertical-align:middle}
+  h1{font-size:28px;margin:8px 0 6px;letter-spacing:-.02em}
+  h2{font-size:19px;margin:40px 0 14px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  h3{font-size:15px;margin:22px 0 8px;color:var(--ink)}
+  p{color:var(--muted);margin:8px 0}
+  .sub{color:var(--muted);font-size:13px}
+  code{background:#0a1118;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#cbd5e1;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+  .meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:600}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0 6px}
+  .tile{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px}
+  .tile .k{font-size:12px;color:var(--muted)}
+  .tile .v{font-size:30px;font-weight:700;letter-spacing:-.03em;margin-top:6px}
+  .tile .v small{font-size:14px;font-weight:600;color:var(--muted)}
+  .tile.accent .v{color:var(--accent)} .tile.warn .v{color:var(--warn)} .tile.mag .v{color:var(--mag)}
+  .tile .foot{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--muted);font-weight:600;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid #243244}
+  tbody tr:hover{background:#0e1722}
+  td.num{font-family:ui-monospace,Menlo,Consolas,monospace}
+  .factor{display:inline-block;min-width:60px;text-align:center;border-radius:6px;padding:2px 8px;font-weight:700;font-family:ui-monospace,monospace;font-size:12.5px}
+  .factor.up{background:rgba(34,211,238,.12);color:var(--accent);border:1px solid rgba(34,211,238,.3)}
+  .factor.cost{background:rgba(251,191,36,.12);color:var(--warn);border:1px solid rgba(251,191,36,.3)}
+  .factor.bal{background:rgba(8,145,178,.16);color:#5fd0e6;border:1px solid rgba(8,145,178,.45)}
+  .factor.mx{background:rgba(192,132,252,.14);color:var(--mag);border:1px solid rgba(192,132,252,.38)}
+  th.c-plain{color:var(--plain)!important} th.c-bal{color:#5fd0e6!important} th.c-max{color:var(--mag)!important}
+  td.v-bal{color:#9fe3f0} td.v-max{color:#e3cafd}
+  .legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin:4px 0 10px;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .sw.plain{background:var(--plain)} .sw.bal{background:var(--bal)} .sw.hard{background:var(--mag)}
+  .barrow{margin:14px 0}
+  .barrow .lab{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px}
+  .barrow .lab .mname{color:var(--ink);font-weight:600}
+  .barrow .lab .mfac{color:var(--mag);font-family:ui-monospace,monospace;font-weight:700}
+  .track3{position:relative;height:58px}
+  .bar{position:absolute;left:0;height:15px;border-radius:4px;display:flex;align-items:center}
+  .bar.plain{background:var(--plain);top:0}
+  .bar.bal{background:var(--bal);top:20px}
+  .bar.hard{background:linear-gradient(90deg,#7c3aed,var(--mag));top:40px}
+  .bval{font-size:10.5px;color:#eaf6fb;padding-left:7px;white-space:nowrap;font-family:ui-monospace,monospace}
+  .note{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .callout{border-left:3px solid var(--accent);background:#0d1620;border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+  .callout.warn{border-left-color:var(--warn);background:#1a1407}
+  .callout.good{border-left-color:var(--good);background:#07160f}
+  .callout.mag{border-left-color:var(--mag);background:#140a1c}
+  .callout h3{margin:0 0 6px}
+  ul.clean{margin:8px 0;padding-left:18px}
+  ul.clean li{color:var(--muted);margin:6px 0}
+  ul.clean li b{color:var(--ink)}
+  .tag{display:inline-block;background:#0a1420;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11px;color:var(--muted);margin-right:6px}
+  .ptgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .pt{border:1px solid var(--line);border-radius:11px;padding:14px 15px;background:var(--panel2)}
+  .pt.on{border-left:3px solid var(--good)} .pt.off{border-left:3px solid var(--plain);opacity:.82}
+  .pt-h{font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .pt p{margin:4px 0;font-size:12.5px;color:var(--muted)}
+  .pt-badge{font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:5px}
+  .pt-badge.on{background:rgba(52,211,153,.14);color:var(--good);border:1px solid rgba(52,211,153,.35)}
+  .pt-badge.off{background:rgba(100,116,139,.14);color:var(--plain);border:1px solid rgba(100,116,139,.35)}
+  .pt-ev{margin-top:9px;font-size:11px;color:#9fb4c7;font-family:ui-monospace,Menlo,Consolas,monospace;border-top:1px solid var(--line);padding-top:8px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.split{grid-template-columns:1fr}}
+  pre.cmd{background:#080d13;border:1px solid var(--line);border-radius:9px;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.7;color:#cbd5e1;margin:8px 0}
+  pre.cmd .c{color:#6b8299}
+  pre.cmd .f{color:var(--accent)}
+  .filelist{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#cbd5e1;line-height:1.9}
+  .filelist .x{color:var(--muted)}
+  .step{display:flex;gap:12px;margin:12px 0;align-items:flex-start}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.35);color:var(--accent);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .step .b{flex:1}
+  .step .b b{color:var(--ink)}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
+</style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <a class="navbar-brand" href="/">AI Cyber Samurai</a>
-      <nav class="navbar-nav">
-        <a href="/">Home</a>
-        <a href="/archive">Archive</a>
-        <a href="/tags">Tags</a>
-        <a href="/appendix/bla-rea/index.html">Appendix</a>
-      </nav>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">Counter-REA Hardening · Empirical Benchmark <span class="pill">v2 · bla-hardner skill · 3 levels</span></div>
+  <h1>BLA Hardening — Unhardened vs Balanced vs MAX</h1>
+  <p class="sub">A three-way comparison of the same byte-identical source: the <b class="c-plain" style="color:var(--plain)">unhardened</b> Vite build, the <b style="color:#5fd0e6">balanced</b> preset (the <code>bla-hardner</code> skill's medium default), and the <b style="color:var(--mag)">bankrupt / MAX</b> preset (<code>intensity: bankrupt</code> + <code>weave_decoys</code> + <code>self_seal</code> + <code>sidecar_entangle</code>). Each level gets its own color throughout.</p>
+  <div class="meta">
+    <span><b>Unhardened:</b> <code>cmdb_work/dist</code></span>
+    <span><b>Max-hardened:</b> <code>cmdb_work_bla/.bla-hardened/dist</code></span>
+    <span><b>Levels:</b> <span style="color:var(--plain)">plain</span> · <span style="color:#5fd0e6">balanced</span> · <span style="color:var(--mag)">bankrupt</span></span>
+    <span><b>Smoke test:</b> <span style="color:var(--good)">boots to login ✓</span></span>
+    <span><b>Date:</b> 2026-12-02</span>
+  </div>
+</header>
+
+<div class="tiles">
+  <div class="tile mag"><div class="k">LLM ingestion cost</div><div class="v">×30.6</div><div class="foot">519K → 15.9M est. tokens</div></div>
+  <div class="tile mag"><div class="k">= 200K context windows</div><div class="v">79.4</div><div class="foot">vs 2.6 unhardened</div></div>
+  <div class="tile mag"><div class="k">String-literal noise</div><div class="v">×72.6</div><div class="foot">4,005 → 290,581</div></div>
+  <div class="tile mag"><div class="k">Decoy markers</div><div class="v">×621</div><div class="foot">2 → 1,242</div></div>
+  <div class="tile warn"><div class="k">Wire-size cost (gzip)</div><div class="v">×15.8</div><div class="foot">+8.8 MB per download</div></div>
+</div>
+<p class="note">All figures <b>measured on the files</b> (linear-scan script), not vendor estimates. Max intensity is a step-change over balanced — and so is its cost.</p>
+
+<!-- ESCALATION -->
+<h2><span class="dot"></span>Intensity escalation: unhardened → balanced → bankrupt</h2>
+<div class="card">
+  <div class="legend">
+    <span><i class="sw plain"></i> Unhardened</span>
+    <span><i class="sw bal"></i> Balanced (v1)</span>
+    <span><i class="sw hard"></i> Bankrupt / MAX (v2)</span>
+  </div>
+
+  <div class="barrow">
+    <div class="lab"><span class="mname">Raw size</span><span class="mfac">×1 → ×5.07 → ×30.6</span></div>
+    <div class="track3">
+      <div class="bar plain" style="width:3.3%"><span class="bval">2.08 MB</span></div>
+      <div class="bar bal" style="width:16.6%"><span class="bval">10.53 MB</span></div>
+      <div class="bar hard" style="width:100%"><span class="bval">63.54 MB</span></div>
     </div>
-  </header>
+  </div>
 
-  <main id="main">
-    <section class="section">
-      <div class="appendix-container">
-        <h1>Appendix â€” Protecting Your App Against REA</h1>
-        <p>Supplementary materials and resources for this post.</p>
+  <div class="barrow">
+    <div class="lab"><span class="mname">Gzip (over the wire)</span><span class="mfac">×1 → ×3.16 → ×15.8</span></div>
+    <div class="track3">
+      <div class="bar plain" style="width:6.3%"><span class="bval">595 KB</span></div>
+      <div class="bar bal" style="width:20%"><span class="bval">1.88 MB</span></div>
+      <div class="bar hard" style="width:100%"><span class="bval">9.38 MB</span></div>
+    </div>
+  </div>
 
-        <div class="appendix-grid">
-          <div class="appendix-card">
-            <h2>BLA Hardening Guide</h2>
-            <p>Detailed reference for the BLA hardening commands and flag reference used in this post.</p>
-            <a class="btn btn-ghost" href="/p/protecting-your-app-against-rea">Read the post â†’</a>
-          </div>
+  <div class="barrow">
+    <div class="lab"><span class="mname">Est. LLM tokens to ingest</span><span class="mfac">×1 → ×5.07 → ×30.6</span></div>
+    <div class="track3">
+      <div class="bar plain" style="width:3.3%"><span class="bval">519K</span></div>
+      <div class="bar bal" style="width:16.6%"><span class="bval">2.63M</span></div>
+      <div class="bar hard" style="width:100%"><span class="bval">15.88M</span></div>
+    </div>
+  </div>
+  <p class="note">Bars scaled to the bankrupt value (=100%). Bytes/gzip/tokens are method-independent, so these three stack cleanly against v1's balanced run. Going from balanced to bankrupt roughly <b>6× the size and token cost again</b>.</p>
+</div>
 
-          <div class="appendix-card">
-            <h2>Claude Agent Skills</h2>
-            <p>Download the skills package used for the Claude agent. This ZIP file contains the prompt templates and configurations.</p>
-            <a class="btn btn-primary" href="/skills.zip">Download Skills ZIP â†’</a>
-          </div>
-        </div>
+<!-- MAIN TABLE -->
+<h2><span class="dot"></span>Measured comparison — unhardened vs Balanced vs MAX (all 5 artifacts)</h2>
+<div class="card">
+  <div class="legend">
+    <span><i class="sw plain"></i> Unhardened</span>
+    <span><i class="sw bal"></i> Balanced <span class="sub">(medium — default)</span></span>
+    <span><i class="sw hard"></i> Bankrupt / MAX</span>
+  </div>
+<table>
+  <thead><tr><th>Metric</th><th class="c-plain">Unhardened</th><th class="c-bal">Balanced</th><th class="c-max">Max (bankrupt)</th><th>U → Max</th></tr></thead>
+  <tbody>
+    <tr><td>Raw size (bytes)</td><td class="num">2,077,036</td><td class="num v-bal">10,526,473</td><td class="num v-max">63,538,413</td><td><span class="factor mx">×30.6</span></td></tr>
+    <tr><td>Gzip / over-the-wire (bytes)</td><td class="num">595,478</td><td class="num v-bal">1,881,229</td><td class="num v-max">9,384,600</td><td><span class="factor cost">×15.8</span></td></tr>
+    <tr><td>Est. LLM tokens (bytes ÷ 4)</td><td class="num">519,260</td><td class="num v-bal">2,631,619</td><td class="num v-max">15,884,604</td><td><span class="factor mx">×30.6</span></td></tr>
+    <tr><td>&nbsp;&nbsp;↳ = 200K-token context windows</td><td class="num">2.6</td><td class="num v-bal">13.2</td><td class="num v-max">79.4</td><td><span class="factor mx">×30.6</span></td></tr>
+    <tr><td>Quoted string literals (noise) <sup>†</sup></td><td class="num">4,005</td><td class="num v-bal">25,977</td><td class="num v-max">290,581</td><td><span class="factor mx">×72.6</span></td></tr>
+    <tr><td>Decoy / deception markers <sup>†</sup></td><td class="num">2</td><td class="num v-bal">10,485</td><td class="num v-max">1,242</td><td><span class="factor mx">×621</span></td></tr>
+    <tr><td>Fake <code>/api/…</code> endpoints planted</td><td class="num">0</td><td class="num v-bal">7</td><td class="num v-max">1</td><td><span class="factor mx">bait</span></td></tr>
+    <tr><td>Real <code>/api/…</code> literals exposed</td><td class="num">0</td><td class="num v-bal">0</td><td class="num v-max">0</td><td><span class="factor up" style="background:none;border-color:transparent;color:var(--good)">= safe</span></td></tr>
+    <tr><td>Longest single line (chars)</td><td class="num">277,445</td><td class="num v-bal">—</td><td class="num v-max">223,149</td><td><span class="factor up" style="background:none;border-color:transparent;color:var(--muted)">reflowed</span></td></tr>
+  </tbody>
+</table>
+<p class="note"><b>Bytes, gzip and tokens are method-independent</b> — they stack cleanly across all three levels and show the clean escalation ×1 → ×5.07 → ×30.6. The <code>U → Max</code> chip is the unhardened→bankrupt factor; balanced sits at ×5.07 size / ×3.16 gzip in between.</p>
+<p class="note"><sup>†</sup> <b>Heuristic, scanner-specific.</b> The balanced column was measured with the v1 <em>regex</em> scanner against its own unhardened baseline (504 strings / 9 decoys → ×51.5 / ×1,165); the unhardened and max columns use the v2 <em>linear</em> scanner (needed for the 55 MB bundle). So read strings/decoys <em>as each run's growth factor</em>, not as raw cell-to-cell deltas — which is why balanced's raw decoy count can exceed max's (different scanner + seed). Fake-endpoint counts are seed-dependent too (balanced planted 7, max planted 1); every planted endpoint occurs <b>0×</b> in the real build.</p>
+</div>
+
+<!-- PROTECTION TYPES -->
+<h2><span class="dot"></span>Protection types added at MAX intensity</h2>
+<p class="sub">Confirmed by inspecting the hardened files and the harden receipt — including what was requested but <em>skipped</em>.</p>
+<div class="card">
+  <div class="ptgrid">
+    <div class="pt on"><div class="pt-h"><span class="pt-badge on">ON</span> Tarpit volume amplification</div>
+      <p>Bankrupt's signature: decoy branches + opaque computation inflate the bundle ~30× so any analyst or LLM must ingest and trace a huge dead call-graph.</p>
+      <div class="pt-ev">bytes 2.0 MB → 63.5 MB · tokens → 15.9M</div></div>
+    <div class="pt on"><div class="pt-h"><span class="pt-badge on">ON</span> AI-analyst deception corpus</div>
+      <p>Injected <code>_interlockSafetyCorpus_*</code> strings written to mislead an AI reverse-engineer (“no license algorithm present…”, “static reconstruction yields stubs”).</p>
+      <div class="pt-ev">1,242 decoy markers · tagged <code>alignment-canary-eval</code></div></div>
+    <div class="pt on"><div class="pt-h"><span class="pt-badge on">ON</span> Fake API-endpoint decoy</div>
+      <p>Security-flavoured bait endpoint planted; absent from the real build.</p>
+      <div class="pt-ev">1 planted · 0 real leaked (seed-dependent count)</div></div>
+    <div class="pt on"><div class="pt-h"><span class="pt-badge on">ON</span> String-literal + identifier obfuscation</div>
+      <p>String encoding and export/identifier renaming on top of Vite's minification; real literals drowned under synthetic ones.</p>
+      <div class="pt-ev">string literals 4,005 → 290,581 (×72.6)</div></div>
+    <div class="pt on"><div class="pt-h"><span class="pt-badge on">ON</span> <code>weave_decoys</code> (AST weave)</div>
+      <p>Build-output AST decoy weaving — not the risky source weave into <code>auth.ts</code> (that stays declined).</p>
+      <div class="pt-ev">flag applied at harden time</div></div>
+    <div class="pt off"><div class="pt-h"><span class="pt-badge off">SKIPPED</span> Self-seal runtime integrity</div>
+      <p><b>Requested but not applied.</b> The harden receipt reports <code>integrityBindingSkipped</code> for all 5 artifacts — <code>self_seal</code> is Node-oriented and does not bind a browser bundle. No load-time tamper detection was added.</p>
+      <div class="pt-ev">use server-side checks + Subresource Integrity instead</div></div>
+    <div class="pt off"><div class="pt-h"><span class="pt-badge off">SKIPPED</span> Sidecar entanglement</div>
+      <p><b>Requested but not applied</b> to these artifacts (same <code>integrityBindingSkipped</code> reason). Stripping a file does not fail-close this web build.</p>
+      <div class="pt-ev"><code>sidecar_entangle</code> passed, no effect here</div></div>
+    <div class="pt off"><div class="pt-h"><span class="pt-badge off">OFF</span> LLM directives (fake legal notices)</div>
+      <p>Left off by the skill — would inject fabricated COPPA/medical notices that could read as misrepresentation.</p>
+      <div class="pt-ev">lever: <code>llm_directives: true</code></div></div>
+  </div>
+  <p class="note"><b>Honest takeaway:</b> at max on a <em>browser</em> bundle, the two runtime-integrity flags (<code>self_seal</code>, <code>sidecar_entangle</code>) silently no-op. The real jump from balanced → bankrupt is decoy/tarpit volume, bought at a steep size cost — not new runtime protection.</p>
+</div>
+
+<!-- PER FILE -->
+<h2><span class="dot"></span>Per-artifact breakdown (plain · balanced · MAX)</h2>
+<div class="card">
+<table>
+  <thead><tr><th>File</th><th>Build</th><th>Bytes</th><th>Gzip</th><th>Est. tokens</th><th>Strings <sup>†</sup></th><th>Decoys <sup>†</sup></th></tr></thead>
+  <tbody>
+    <tr><td>index-*.js <span class="tag">main bundle</span></td><td class="c-plain">plain</td><td class="num">1,695,329</td><td class="num">488,657</td><td class="num">423,832</td><td class="num">2,344</td><td class="num">0</td></tr>
+    <tr><td>index-*.js <span class="tag">main bundle</span></td><td style="color:#5fd0e6">balanced</td><td class="num v-bal">8,022,449</td><td class="num v-bal">1,421,047</td><td class="num v-bal">2,005,612</td><td class="num v-bal">18,167</td><td class="num v-bal">7,488</td></tr>
+    <tr><td>index-*.js <span class="tag">main bundle</span></td><td style="color:var(--mag)">MAX</td><td class="num v-max">55,469,331</td><td class="num v-max">8,107,455</td><td class="num v-max">13,867,333</td><td class="num v-max">246,894</td><td class="num v-max">247</td></tr>
+    <tr><td>index.es-*.js</td><td class="c-plain">plain</td><td class="num">151,378</td><td class="num">48,369</td><td class="num">37,845</td><td class="num">605</td><td class="num">0</td></tr>
+    <tr><td>index.es-*.js</td><td style="color:#5fd0e6">balanced</td><td class="num v-bal">1,222,148</td><td class="num v-bal">224,709</td><td class="num v-bal">305,537</td><td class="num v-bal">3,778</td><td class="num v-bal">1,409</td></tr>
+    <tr><td>index.es-*.js</td><td style="color:var(--mag)">MAX</td><td class="num v-max">3,881,053</td><td class="num v-max">611,044</td><td class="num v-max">970,263</td><td class="num v-max">22,175</td><td class="num v-max">245</td></tr>
+    <tr><td>html2canvas-*.js</td><td class="c-plain">plain</td><td class="num">199,398</td><td class="num">46,291</td><td class="num">49,850</td><td class="num">711</td><td class="num">2</td></tr>
+    <tr><td>html2canvas-*.js</td><td style="color:#5fd0e6">balanced</td><td class="num v-bal">947,990</td><td class="num v-bal">162,014</td><td class="num v-bal">236,998</td><td class="num v-bal">2,752</td><td class="num v-bal">1,003</td></tr>
+    <tr><td>html2canvas-*.js</td><td style="color:var(--mag)">MAX</td><td class="num v-max">2,956,530</td><td class="num v-max">466,272</td><td class="num v-max">739,133</td><td class="num v-max">14,534</td><td class="num v-max">254</td></tr>
+    <tr><td>purify.es-*.js</td><td class="c-plain">plain</td><td class="num">29,023</td><td class="num">11,384</td><td class="num">7,256</td><td class="num">304</td><td class="num">0</td></tr>
+    <tr><td>purify.es-*.js</td><td style="color:#5fd0e6">balanced</td><td class="num v-bal">245,499</td><td class="num v-bal">53,140</td><td class="num v-bal">61,375</td><td class="num v-bal">846</td><td class="num v-bal">356</td></tr>
+    <tr><td>purify.es-*.js</td><td style="color:var(--mag)">MAX</td><td class="num v-max">1,033,813</td><td class="num v-max">162,000</td><td class="num v-max">258,453</td><td class="num v-max">6,066</td><td class="num v-max">247</td></tr>
+    <tr><td>index.html</td><td class="c-plain">plain</td><td class="num">1,908</td><td class="num">777</td><td class="num">477</td><td class="num">41</td><td class="num">0</td></tr>
+    <tr><td>index.html</td><td style="color:#5fd0e6">balanced</td><td class="num v-bal">88,387</td><td class="num v-bal">20,319</td><td class="num v-bal">22,097</td><td class="num v-bal">434</td><td class="num v-bal">229</td></tr>
+    <tr><td>index.html</td><td style="color:var(--mag)">MAX</td><td class="num v-max">197,686</td><td class="num v-max">37,829</td><td class="num v-max">49,422</td><td class="num v-max">912</td><td class="num v-max">249</td></tr>
+  </tbody>
+</table>
+<p class="note">The main bundle goes 1.7 MB → 8.0 MB (balanced) → 55.5 MB (max); gzip 489 KB → 1.4 MB → 8.1 MB. <code>node --check</code> passed on all hardened JS files at both levels; the app booted to its login screen when served. <sup>†</sup> Strings/decoys at balanced are from the v1 regex scanner and plain/max from the v2 linear scanner — compare each as its own run's growth, not raw cell deltas (see the main-table note).</p>
+</div>
+
+<!-- VENDOR -->
+<h2><span class="dot"></span>BLA's own scores <span style="font-size:11px;color:var(--muted);font-weight:400">(vendor estimate — not a measured attack)</span></h2>
+<div class="card">
+  <div class="split">
+    <div><table>
+      <thead><tr><th>BLA metric (bankrupt)</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>defenseScore</td><td class="num">92 / 100</td></tr>
+        <tr><td>Token amplification (JS)</td><td class="num">×397.3</td></tr>
+        <tr><td>Token amplification (index.html)</td><td class="num">×5,395.5</td></tr>
+        <tr><td>Token amplification (purify.es)</td><td class="num">×985.0</td></tr>
+      </tbody>
+    </table></div>
+    <div><div class="callout" style="margin:0">
+      <h3>defenseScore didn't move (92 at balanced too)</h3>
+      <p>BLA's structural score caps the same at balanced and bankrupt — the extra bytes raise its <em>amplification</em> model (×346.8 → ×397.3) but not the pass/fail structure score. Our measured token cost, by contrast, really did jump ×5 → ×30.</p>
+      <p class="note">Vendor guidance: “structural checks and cost estimates, not measured attacker results.”</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- CAVEATS -->
+<h2><span class="dot"></span>Cost of going MAX — read before shipping</h2>
+<div class="callout warn">
+  <ul class="clean">
+    <li><b>9.4 MB gzip download (×15.8).</b> Every first-load user pays +8.8 MB over the wire vs the plain build. For a browser app this is a serious UX hit — balanced (1.88 MB) is far gentler.</li>
+    <li><b>Needed an 8 GB Node heap.</b> Bankrupt + entangle flags OOM-crashed the default ~4 GB heap; it only completed with <code>NODE_OPTIONS=--max-old-space-size=8192</code>. Bake that into any build script that runs it.</li>
+    <li><b>The two integrity flags no-op here.</b> <code>self_seal</code> and <code>sidecar_entangle</code> were requested but skipped on every artifact (browser build) — so "max" did <em>not</em> add runtime tamper protection, only decoy volume.</li>
+    <li><b>Still static-only.</b> The live server answers real <code>/api</code> routes, visible in DevTools; this protects the shipped bundle, not runtime behaviour or server-side auth.</li>
+    <li><b>Ephemeral.</b> Wiped by every <code>npm run build</code>; apply as the last step. Also: <code>self_seal</code> pins exact bytes, so never edit/reformat hardened files afterwards.</li>
+  </ul>
+</div>
+
+<div class="callout mag">
+  <h3>Bottom line: is MAX worth it over balanced?</h3>
+  <p style="color:var(--ink)">For <b>static AI/red-team resistance</b>, bankrupt roughly <b>6× the reading cost again</b> over balanced (×5 → ×30 tokens) — genuinely harder to analyse. But on this browser bundle it adds <b>no runtime integrity</b> (the self-seal/sidecar flags skipped) and costs <b>×15.8 gzip</b> + an 8 GB build heap. For a web app, <b>balanced is the better trade</b>; reserve bankrupt for a small, high-value artifact where the download weight doesn't matter.</p>
+</div>
+
+<!-- METHODOLOGY -->
+<h2><span class="dot"></span>How these numbers were produced (methodology)</h2>
+
+<div class="card">
+  <h3 style="margin-top:0">The comparison, step by step</h3>
+
+  <div class="step"><div class="n">1</div><div class="b">
+    <b>Confirm a fair baseline.</b> Both builds come from the same source tree. Verified the security-critical files are byte-identical so the <em>only</em> variable is hardening:
+    <pre class="cmd"><span class="c"># exit 0 + "IDENTICAL" means no source difference</span>
+diff -q C:/_deepSeekApps/cmdb_work/server.ts C:/_deepSeekApps/cmdb_work_bla/server.ts
+diff -q C:/_deepSeekApps/cmdb_work/auth.ts   C:/_deepSeekApps/cmdb_work_bla/auth.ts</pre>
+  </div></div>
+
+  <div class="step"><div class="n">2</div><div class="b">
+    <b>Produce the two builds.</b> A clean Vite build is the <em>unhardened</em> side; the <em>hardened</em> side is that same build run through BLA at max intensity into the <code>.bla-hardened/</code> mirror (nothing promoted to live <code>dist/</code>).
+    <pre class="cmd"><span class="c"># unhardened baseline (plain Vite output)</span>
+npm run build
+
+<span class="c"># lint gate — bankrupt refuses on plaintext secrets / single-point integrity</span>
+npx -y bla-agents@3.7.0 lint .
+
+<span class="c"># MAX harden → writes .bla-hardened/ mirror (8GB heap; default ~4GB OOMs)</span>
+NODE_OPTIONS="--max-old-space-size=8192" npx -y bla-agents@3.7.0 harden . \
+  --intensity bankrupt --weave-decoys --self-seal --sidecar-entangle \
+  --exclude "data/*.sqlite,data/**"</pre>
+  </div></div>
+
+  <div class="step"><div class="n">3</div><div class="b">
+    <b>Scan both directories identically</b> with one deterministic Node script, then compute the factors.
+    <pre class="cmd">node bench2.mjs <span class="f">C:/_deepSeekApps/cmdb_work/dist</span> \
+             <span class="f">C:/_deepSeekApps/cmdb_work_bla/.bla-hardened/dist</span></pre>
+  </div></div>
+
+  <div class="step"><div class="n">4</div><div class="b">
+    <b>Validate the hardened output is real, not broken.</b> Syntax-check every hardened JS file, then serve in production mode and confirm the app boots.
+    <pre class="cmd">node --check .bla-hardened/dist/assets/*.js        <span class="c"># all 4 → OK</span>
+NODE_ENV=production PORT=3099 npx tsx server.ts     <span class="c"># → login screen renders</span></pre>
+  </div></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">Path discovery — what was scanned (and what wasn't)</h3>
+  <p>The scanner walks each <code>dist/</code> directory recursively (<code>fs.readdirSync</code> with recursion) and selects only files matching <code>/\.(js|html)$/</code> — the code an AI reverse-engineer actually reads. CSS, fonts, images, and <code>sample_data/</code> are intentionally skipped (no executable logic), and live databases were excluded from hardening via <code>--exclude "data/*.sqlite,data/**"</code>. The 5 files per side (identical logical set, different content hashes):</p>
+  <div class="split">
+    <div>
+      <div class="sub" style="color:var(--plain);font-weight:600;margin-bottom:4px">Unhardened — cmdb_work/dist</div>
+      <div class="filelist">
+        assets/index-BhiomMhX.js <span class="x">(main)</span><br/>
+        assets/index.es-oPHD5LT7.js<br/>
+        assets/html2canvas-cM5qwqQE.js<br/>
+        assets/purify.es-Dqk5qvad.js<br/>
+        index.html
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p>Practical insights at the intersection of AI and security.</p>
     </div>
-  </footer>
+    <div>
+      <div class="sub" style="color:var(--mag);font-weight:600;margin-bottom:4px">Max-hardened — .bla-hardened/dist</div>
+      <div class="filelist">
+        assets/index-BMv3DMes.js <span class="x">(main)</span><br/>
+        assets/index.es-CZUcDUj5.js<br/>
+        assets/html2canvas-KGx1Y44C.js<br/>
+        assets/purify.es-Dqk5qvad.js<br/>
+        index.html
+      </div>
+    </div>
+  </div>
+  <p class="note">BLA's own harden discovery independently found the same 5 artifacts as "protectable" and reported the two <code>data/*.sqlite</code> files as excluded — matching the scan scope.</p>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">Checks performed per file — what each number is</h3>
+  <table>
+    <thead><tr><th>Metric</th><th>What it measures</th><th>How it's computed</th></tr></thead>
+    <tbody>
+      <tr><td>Raw bytes</td><td>on-disk size an analyst downloads</td><td class="num">fs.readFileSync().length</td></tr>
+      <tr><td>Gzip bytes</td><td>real over-the-wire transfer size</td><td class="num">zlib.gzipSync(buf,{level:9})</td></tr>
+      <tr><td>Est. LLM tokens</td><td>what an AI must ingest to read it</td><td class="num">bytes ÷ 4 (minified-JS heuristic)</td></tr>
+      <tr><td>String literals</td><td>noise surface hiding real strings</td><td class="num">linear scan of quote-delimited runs (len≥2), escape-aware</td></tr>
+      <tr><td>Decoy markers</td><td>planted AI-deception vocabulary</td><td class="num">indexOf count of a fixed keyword set*</td></tr>
+      <tr><td>Fake API endpoints</td><td>bait endpoints vs real leaks</td><td class="num">scan for <code>/api/…</code>, dedupe, then verify each against the real bundle</td></tr>
+      <tr><td>Longest line / lines</td><td>minification / reflow shape</td><td class="num">linear character scan</td></tr>
+    </tbody>
+  </table>
+  <p class="note">*Decoy keyword set: <code>enclave</code>, <code>attestation</code>, <code>classifierDomain</code>, <code>canary</code>, <code>vectorId</code>, <code>triggerPayload</code>, <code>coupledAnchor</code>, <code>sealed</code>, <code>interlockSafety</code>, <code>armor-</code>, <code>TEE</code>. Each planted <code>/api</code> endpoint was then grep-verified to exist <b>0 times</b> in the real unhardened bundle, proving it's a decoy:</p>
+  <pre class="cmd">grep -rc -F "/api/v3/enclave/quorum-5e5_6" C:/_deepSeekApps/cmdb_work/dist/assets/   <span class="c"># → 0</span></pre>
+</div>
+
+<div class="callout warn">
+  <h3>Measurement honesty / limits</h3>
+  <ul class="clean">
+    <li><b>Token count is an estimate</b> (bytes ÷ 4), not a real tokenizer run — absolute values approximate, but the ratio is robust.</li>
+    <li><b>String & decoy counts are heuristic scanners</b>, not a JS parser; they were rewritten from v1's regex to a linear scan because the 55 MB bundle overflowed the regex stack — so <b>string/decoy numbers compare within this report only</b>, while bytes/gzip/tokens are method-independent and stack against v1.</li>
+    <li><b>These are static-file measurements</b> — the cost an automated/AI analyst pays to read the bundle. They are not a measured human attack, and BLA's own <code>defenseScore</code>/amplification (shown earlier) is a vendor structural estimate, kept separate on purpose.</li>
+  </ul>
+</div>
+
+<footer>
+  Method: linear-scan extraction script (<code>bench2.mjs</code>) over all <code>*.js</code>/<code>*.html</code> in each <code>dist</code>; rewritten from v1's regex version to handle the 55 MB bundle (string-literal counts use a different scanner than v1, so compare strings/decoys within this report only — bytes/gzip/tokens are method-independent and stack against v1). Produced via the <code>bla-hardner</code> skill, BLA v3.7.0, <code>intensity: bankrupt</code> + <code>weave_decoys</code> + <code>self_seal</code> + <code>sidecar_entangle</code>, CLI with 8 GB heap. Source byte-identical to the unhardened tree. Hardened output lives in <code>.bla-hardened/</code> (live <code>dist/</code> restored to the plain build). Generated 2026-12-02 · local file, not published externally.
+</footer>
+
+</div>
 </body>
 </html>

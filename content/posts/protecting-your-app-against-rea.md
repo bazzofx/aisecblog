@@ -16,7 +16,7 @@ The github we will be looking into this article is called [BLA - Blind LLM Agent
 I have done some tests myself on an application I own and I have then run the Blah so you do not have to and then compare the results and put them into a graph which will be looking down below for better analysis of what application does.
 
 ## What is BLA? 
-![[bla-vs-rea-showcase.svg]]
+![BLA vs REA Showcase](/images/bla-vs-rea-showcase.svg)
 
 Bla is the defense mechanism that is created when you bundle your app to help obfuscate the application and make it much harder and much more expensive for an attacker to reverse engineer your app!
 
@@ -37,7 +37,7 @@ The honest ones: download weight, static-only, some flags no-op on browser bundl
 We can see from the numbers below that in bankrupt mode, token usage and cost will have increased by 30 times, making it much more expensive and much longer to reverse engineer our application.
 For a full report on the use check the link below [Full Bla Report Review Comparison](/appendix/bla-rea/index.html)
 
-![[rea-graph1.png]]
+![REA Graph](/images/rea-graph1.png)
 
 ## How to use BLA
 build the applicationâ†’ lint â†’ harden to a mirror â†’ smoke-test â†’ promote, with the balanced/maximum intensity choice.
