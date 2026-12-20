@@ -22,7 +22,6 @@ Bla is the defense mechanism that is created when you bundle your app to help ob
 
 ## What BLA its not
 Bla itself does not provide a mechanism to protect the server. It only obfuscates the app for the sole purpose of preventing reverse engineering and making it harder for attackers to reverse engineer the app.
-## How BLA works?
 
 ## When to use BLA?
 You want to use Bla after you have bundled/built your application. Once that is done, you want to run Bla to obfuscate it with extra fake APIs, paths that will make it harder to reverse engineer it.
@@ -84,7 +83,7 @@ npx -y bla-agents@3.10.9 lint .
 
 ---
 
-## 3. Balanced â€” the recommended default
+## 3. Balanced - the recommended default
 
 Web-friendly size, strong static-analysis resistance.
 
@@ -100,7 +99,7 @@ npx -y bla-agents@3.10.9 harden . --intensity=balanced --apply
 
 ---
 
-## 4. Bankrupt â€” maximum security
+## 4. Bankrupt - maximum security
 
 Heaviest decoy/tarpit volume. Reserve for small, high-value artifacts â€” on a browser bundle it adds a big download cost and some runtime-integrity flags no-op (see notes). Bankrupt can exhaust Node's default heap on multi-MB bundles, so raise it.
 
@@ -129,7 +128,7 @@ npx -y bla-agents@3.10.9 harden . --restore
 
 ---
 
-## Flag reference â€” what each one does
+## Flag reference - what each one does
 
 |Flag|What it does|
 |---|---|
