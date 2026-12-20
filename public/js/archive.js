@@ -38,7 +38,7 @@
   }
 
   function asset(p) {
-    return /^https?:\/\//i.test(p || "") ? p : base + (p || "");
+    return /^https?:\/\//i.test(p || "") || p.startsWith("/") ? p : base + (p || "");
   }
 
   function shortDate(iso) {
